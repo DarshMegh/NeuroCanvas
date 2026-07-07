@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NeuroCanvas — Neural Network Playground</title>
+<meta name="description" content="Train a neural network from scratch in your browser and watch it learn, live. No backend, no libraries — pure JavaScript backpropagation.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="app">
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-node"></span>
+      <span class="brand-name">NeuroCanvas</span>
+    </div>
+    <p class="brand-tag">A neural network, trained from scratch, live in your browser</p>
+  </header>
+
+  <main class="layout">
+
+    <!-- LEFT: Controls -->
+    <aside class="panel controls-panel">
+
+      <section class="control-group">
+        <h2 class="control-title">Dataset</h2>
+        <div class="chip-row" id="datasetChips">
+          <button class="chip active" data-dataset="xor">XOR</button>
+          <button class="chip" data-dataset="circle">Circle</button>
+          <button class="chip" data-dataset="blobs">Blobs</button>
+          <button class="chip" data-dataset="spiral">Spiral</button>
+        </div>
+
+        <label class="control-label">Noise <span class="control-value" id="noiseValue">0.10</span></label>
+        <input type="range" id="noiseSlider" min="0" max="1" step="0.01" value="0.1">
+
+        <button class="btn btn-outline btn-block" id="regenerateBtn">↻ Regenerate data</button>
+      </section>
+
+      <section class="control-group">
+        <h2 class="control-title">Architecture</h2>
+        <p class="control-hint">Input: 2 → hidden layers → Output: 1</p>
+        <div class="layer-editor" id="layerEditor"></div>
+        <div class="layer-actions">
+          <button class="btn btn-ghost" id="addLayerBtn">+ Add layer</button>
+          <button class="btn btn-ghost" id="removeLayerBtn">− Remove layer</button>
+        </div>
+
+        <label class="control-label" style="margin-top:16px;">Activation</label>
+        <div class="chip-row" id="activationChips">
+          <button class="chip active" data-activation="tanh">tanh</button>
+          <button class="chip" data-activation="relu">ReLU</button>
+          <button class="chip" data-activation="sigmoid">sigmoid</button>
+        </div>
+      </section>
+
+      <section class="control-group">
+        <h2 class="control-title">Training</h2>
+        <label class="control-label">Learning rate <span class="control-value" id="lrValue">0.30</span></label>
+        <input type="range" id="lrSlider" min="0.01" max="1.5" step="0.01" value="0.3">
+
+        <label class="control-label">Speed <span class="control-value" id="speedValue">3</span> epochs/frame</label>
+        <input type="range" id="speedSlider" min="1" max="15" step="1" value="3">
+
+        <div class="training-actions">
+          <button class="btn btn-primary btn-block" id="playPauseBtn">▶ Train</button>
+          <button class="btn btn-outline" id="stepBtn">Step</button>
+          <button class="btn btn-outline" id="resetNetBtn">Reset</button>
+        </div>
+      </section>
+
+    </aside>
+
+    <!-- RIGHT: Visualization -->
+    <section class="panel viz-panel">
+
+      <div class="stats-row">
+        <div class="stat-box">
+          <span class="stat-num" id="epochStat">0</span>
+          <span class="stat-label">Epoch</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-num" id="lossStat">—</span>
+          <span class="stat-label">Loss</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-num" id="accStat">—</span>
+          <span class="stat-label">Accuracy</span>
+        </div>
+      </div>
+
+      <div class="canvas-row">
+        <div class="canvas-block">
+          <h3 class="canvas-title">Decision boundary</h3>
+          <canvas id="boundaryCanvas" width="420" height="420"></canvas>
+        </div>
+        <div class="canvas-block">
+          <h3 class="canvas-title">Loss over time</h3>
+          <canvas id="lossCanvas" width="420" height="420"></canvas>
+        </div>
+      </div>
+
+      <p class="viz-note">The colored regions are what the network currently believes about every point in the plane — watch them reshape as it learns. Dots are the training data, colored by true label.</p>
+    </section>
+
+  </main>
+</div>
+
+<script src="neuralnet.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

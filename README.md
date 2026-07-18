@@ -2,8 +2,6 @@
 
 Train a neural network from scratch, live in your browser. Pick a dataset, design the architecture, hit train, and watch the decision boundary reshape itself in real time — every bit of the math (forward pass, backpropagation, gradient descent) is hand-implemented in plain JavaScript. No TensorFlow.js, no ML library, no backend.
 
-**[Live Demo](#)** — replace this with your GitHub Pages link after deploying (steps below)
-
 ![NeuroCanvas preview](https://via.placeholder.com/900x500/0A0E17/00D9FF?text=NeuroCanvas+%E2%80%94+Neural+Network+Playground)
 
 ## Features
